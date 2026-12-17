@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同频 SameWave · 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <p class="eyebrow">同频 SAMEWAVE · 本机设置</p>
+      <h1>让阅读，轻一点。</h1>
+      <p class="lede">
+        这些设置只影响你自己的浏览器。同频不会出现在网页上，也不会出现在工具栏里：
+        它在你打开课堂或长文时安静地生效。
+      </p>
+    </header>
+
+    <section class="card" aria-labelledby="section-typography">
+      <h2 id="section-typography">排版</h2>
+
+      <div class="row">
+        <div class="row-text">
+          <h3>启用同频</h3>
+          <p>在检测到的课堂 / 文档页面自动生效。</p>
+        </div>
+        <label class="switch" aria-label="启用同频">
+          <input type="checkbox" id="enabled">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <h3>句首锚点</h3>
+          <p>把每句开头 2 个字轻轻加粗；「因此 / 重点 / 定义」这类提示词扩到 4 个字。</p>
+        </div>
+        <label class="switch" aria-label="句首锚点">
+          <input type="checkbox" id="anchors">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <h3>呼吸段落</h3>
+          <p>超过 140 字的段落，按语义切成不超过 84 字的小组，组间留 0.16em 停顿。</p>
+        </div>
+        <label class="switch" aria-label="呼吸段落">
+          <input type="checkbox" id="breathing-enabled">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <h3>无声朗读</h3>
+          <p>选中一段话后，右缘亮起极淡的光晕，一条细光标跟着阅读速度走；没有声音。</p>
+        </div>
+        <label class="switch" aria-label="无声朗读">
+          <input type="checkbox" id="read-enabled">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="slider">
+        <div class="slider-head">
+          <label for="letter-spacing">字距</label>
+          <output id="letter-spacing-value" for="letter-spacing">+0.045em</output>
+        </div>
+        <input type="range" id="letter-spacing" min="0.02" max="0.1" step="0.005">
+        <p class="hint">默认 +0.045em，约等于 16px 字号下的 0.7px。</p>
+      </div>
+
+      <div class="slider">
+        <div class="slider-head">
+          <label for="word-spacing">词距</label>
+          <output id="word-spacing-value" for="word-spacing">+0.08em</output>
+        </div>
+        <input type="range" id="word-spacing" min="0.02" max="0.14" step="0.01">
+        <p class="hint">默认 +0.08em，让词与词之间有地方喘口气。</p>
+      </div>
+
+      <div class="slider">
+        <div class="slider-head">
+          <label for="line-height">行高</label>
+          <output id="line-height-value" for="line-height">1.62</output>
+        </div>
+        <input type="range" id="line-height" min="1.4" max="2" step="0.02">
+        <p class="hint">默认 1.62，行与行之间留出足够的空隙。</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="section-no-icon">
+      <h2 id="section-no-icon">为什么没有工具栏图标？</h2>
+      <p>
+        对读写困难的用户来说，最重的往往不是文字本身，而是「我又需要帮助了」被别人看见。
+        所以同频没有图标、没有弹窗、没有开关按钮：检测到课堂或长文阅读场景后自动生效，
+        老师与同学都看不出页面里多了一层帮助。
+      </p>
+      <p>
+        需要临时关掉本页时，按 <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>9</kbd>，
+        或在下方「临时关闭的站点」里移除该站点。
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="section-privacy">
+      <h2 id="section-privacy">隐私承诺</h2>
+      <ul class="plain-list">
+        <li><strong>零网络。</strong>扩展代码里没有任何网络调用，也不加载任何第三方资源。</li>
+        <li><strong>零记录。</strong>不保存页面文字、URL 或任何阅读记录。</li>
+        <li><strong>本地语音。</strong>无声朗读只用系统本地语音，且默认音量 0，只借时间轴移动光标。</li>
+        <li><strong>只存偏好。</strong>本页保存的只有开关与滑杆数值，存在本机存储里。</li>
+        <li><strong>随时可卸载。</strong>关掉或删除扩展后，页面上的改动会随刷新消失。</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="section-sites">
+      <h2 id="section-sites">临时关闭的站点</h2>
+      <p class="muted">用快捷键关闭的站点会出现在这里；移除后立刻恢复。</p>
+      <ul class="site-list" id="site-list">
+        <li class="site-empty">还没有临时关闭的站点。</li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <div class="foot-actions">
+        <button type="button" id="restore-defaults">恢复默认</button>
+        <span class="status" id="status" role="status" aria-live="polite">设置已就绪</span>
+      </div>
+      <p class="storage">
+        设置存储：<span id="storage-kind">检测中…</span> · 仅本机，不上传
+      </p>
+    </footer>
+  </main>
+
+  <script src="../settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

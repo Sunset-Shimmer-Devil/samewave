@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>同频 · 实机加载验证夹具</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #faf8f3;
+      color: #151a1e;
+      font-family: "PingFang SC", -apple-system, "Noto Sans SC", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .stage { width: 760px; padding: 24px; background: #fff; border: 1px solid #ddd; }
+    aside.transcript { margin-top: 20px; max-width: 720px; }
+    .transcript p { margin: 0 0 14px; }
+  </style>
+</head>
+<body>
+  <!--
+    这个页面只给 tools/run_tests.sh 的「实机加载验证」使用：
+    headless Chrome 用 --load-extension 加载 extension/，打开本页后
+    检查 DOM 是否出现同频的软化痕迹（sw-soften / sw-anchor / sw-breath / data-sw）。
+
+    页面没有任何脚本：所有改动都来自扩展的 content script。
+    不要把它当成产品页面或演示站。
+  -->
+  <header>
+    <h1>云课 · 直播中｜《中国现当代文学》第 12 讲：鲁迅的叙事视角</h1>
+    <p>老师：林教授 · 3,842 人在线</p>
+  </header>
+
+  <div data-slide-stage="1" class="slide-stage stage">
+    <h2>鲁迅的叙事视角</h2>
+    <ul>
+      <li>第一人称叙事把读者放在“我”的位置上，叙述距离却让真相始终隔着一层。</li>
+      <li>反讽在《阿Q正传》里层层叠加：言语反讽、情境反讽与结构反讽同时出现。</li>
+      <li>看客形象是最冷的一层背景：围观者既不参与，也不离开，只是看着。</li>
+    </ul>
+  </div>
+
+  <aside class="transcript" role="log" aria-label="实时字幕">
+    <h2>实时字幕 · 自动生成</h2>
+    <p>因此，叙事视角不是一个技术问题，而是一个伦理问题：谁在讲、讲给谁听、谁被看见、谁被省略，决定了一篇小说的重量。</p>
+    <p>重点在于“叙述距离”。鲁迅常常先用第一人称把读者拉近，再用反讽把读者推开，于是同情与批判在同一段文字里同时发生。</p>
+    <p>定义一下：所谓“看客”，指的是那些在场却不行动的人。他们不是恶人，却构成了最日常的残忍；《药》里的茶馆、《孔乙己》里的酒客都是这样。</p>
+    <p>所以，当我们读鲁迅时，要留意叙述者有没有在替我们说话。很多时候，那句听起来最诚恳的话，正是反讽的起点；而真正被同情的人，反而没有台词。</p>
+  </aside>
+</body>
+</html>

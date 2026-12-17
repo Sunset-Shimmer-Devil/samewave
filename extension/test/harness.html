@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>running</title>
+  <style>
+    html { background: #faf8f3; }
+    body {
+      margin: 0;
+      padding: 28px 32px;
+      color: #151a1e;
+      background: #faf8f3;
+      font-family: "PingFang SC", -apple-system, "Noto Sans SC", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    pre#results {
+      margin: 0;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+  </style>
+  <link rel="stylesheet" href="../src/content/soften.css">
+  <link rel="stylesheet" href="../src/content/halo.css">
+  <script src="../src/content/detect.js"></script>
+  <script src="../src/content/soften.js"></script>
+  <script src="../src/content/silent-read.js"></script>
+  <script src="fixtures.js"></script>
+  <script>
+    /* 同频 SameWave · 测试运行器
+     * 固定 DOM 夹具 + 同步断言；结果写入 window.__SW_TESTS__、<pre id="results"> 与 document.title。
+     * 全部在本地运行，不加载任何外部资源、不发起任何请求。
+     */
+    (function () {
+      'use strict';
+
+      var FX = window.SWFixtures;
+      var Detect = window.SameWaveDetect;
+      var Soften = window.SameWaveSoften;
+      var Read = window.SameWaveRead;
+
+      var items = [];
+
+      function assert(condition, message) {
+        if (!condition) throw new Error(message || '断言失败');
+      }
+
+      function check(name, fn) {
+        var item = { name: name, pass: false, detail: '' };
+        try {
+          var detail = fn();
+          item.pass = true;
+          item.detail = detail == null ? '' : String(detail);
+        } catch (error) {
+          item.pass = false;
+          item.detail = (error && error.message) || String(error);
+        }
+        items.push(item);
+      }
+
+      function $(selector) {
+        return document.querySelector(selector);
+      }
+
+      function id(value) {
+        return document.getElementById(value);
+      }
+
+      function textsOf(elements) {
+        return elements.map(function (el) {
+          return el.textContent;
+        });
+      }
+
+      function runAll() {
+        /* ======================================================== 场景检测 */
+        check('01 课堂场景：识别为 classroom 且 active', function () {
+          FX.render(FX.classroom());
+          var result = Detect.detect(document, FX.loc('classroom'), {});
+          assert(result.active === true, 'active 应为 true');
+          assert(result.kind === 'classroom', 'kind 应为 classroom，实际为 ' + result.kind);
+          assert(result.confidence > 0 && result.confidence <= 1, 'confidence 应在 (0,1]，实际 ' + result.confidence);
+          assert(result.reasons.length > 0, 'reasons 不应为空');
+          return 'confidence=' + result.confidence + '；' + result.reasons.length + ' 条理由';
+        });
+
+        check('02 课堂 targets：只保留最深文字块且 ≤300', function () {
+          FX.render(FX.classroom());
+          var result = Detect.detect(document, FX.loc('classroom'), {});
+          assert(result.targets.length > 0, 'targets 不应为空');
+          assert(result.targets.length <= 300, 'targets 不应超过 300，实际 ' + result.targets.length);
+          result.targets.forEach(function (el) {
+            assert(el.nodeType === 1, 'target 必须是元素');
+            result.targets.forEach(function (other) {
+              assert(!(el !== other && el.contains(other)), 'target 不应包含另一个 target（应只保留最深的块）');
+            });
+          });
+          return 'targets=' + result.targets.length;
+        });
+
+        check('03 平台白名单：信号和封顶 confidence=1', function () {
+          FX.render(FX.classroom());
+          var result = Detect.detect(document, FX.loc('platform'), {});
+          assert(result.active, '白名单站点应激活');
+          assert(result.kind === 'classroom', '白名单站点应识别为课堂');
+          assert(result.confidence === 1, '4+3 信号应封顶为 1，实际 ' + result.confidence);
+          return 'confidence=' + result.confidence;
+        });
+
+        check('04 长文文档：识别为 document 且有 targets', function () {
+          FX.render(FX.documentFixture());
+          var result = Detect.detect(document, FX.loc('document'), {});
+          assert(result.active, '长文文档应激活');
+          assert(result.kind === 'document', 'kind 应为 document，实际为 ' + result.kind);
+          assert(result.targets.length >= 4, '文档 targets 应至少 4 个，实际 ' + result.targets.length);
+          return 'confidence=' + result.confidence + '；targets=' + result.targets.length;
+        });
+
+        check('05 PDF：识别为 pdf 且不做排版改写', function () {
+          FX.render(FX.pdf());
+          var result = Detect.detect(document, FX.loc('document'), {});
+          assert(result.active, 'PDF 阅读页应激活');
+          assert(result.kind === 'pdf', 'kind 应为 pdf，实际为 ' + result.kind);
+          assert(result.targets.length === 0, 'PDF 不应返回排版 targets');
+          return 'confidence=' + result.confidence + '；targets=0';
+        });
+
+        check('06 负向场景：登录/考试/密码框/文字太少/已关闭站点 均不激活', function () {
+          var failures = [];
+          FX.render(FX.classroom());
+          var login = Detect.detect(document, FX.loc('login'), {});
+          if (login.active) failures.push('登录 URL 不应激活');
+          if (!login.reasons.length) failures.push('登录 URL 应给出理由');
+          FX.render(FX.classroom());
+          var exam = Detect.detect(document, FX.loc('exam'), {});
+          if (exam.active) failures.push('考试 URL 不应激活');
+          FX.render(FX.classroomWithPassword());
+          var password = Detect.detect(document, FX.loc('classroom'), {});
+          if (password.active) failures.push('含密码框页面不应激活');
+          FX.render(FX.tiny());
+          var tiny = Detect.detect(document, FX.loc('classroom'), {});
+          if (tiny.active) failures.push('文字太少不应激活');
+          FX.render(FX.classroom());
+          var disabled = Detect.detect(document, FX.loc('classroom'), { disabledHosts: ['example.com'] });
+          if (disabled.active) failures.push('已临时关闭的站点不应激活');
+          assert(failures.length === 0, failures.join('；'));
+          return '5 个负向场景全部未激活';
+        });
+
+        /* ======================================================== 排版软化 */
+        check('07 句首锚点：默认 2 字，提示词句首扩到 4 字', function () {
+          FX.render(FX.paragraphs());
+          var cue = id('swp-cue');
+          var normal = id('swp-normal');
+          var stats = Soften.apply(document, { targets: [cue, normal] });
+          assert(stats.blocks === 2, '应处理 2 块，实际 ' + stats.blocks);
+          var cueAnchor = cue.querySelector('.sw-anchor');
+          var normalAnchor = normal.querySelector('.sw-anchor');
+          assert(cueAnchor, '提示词句首应有锚点');
+          assert(normalAnchor, '普通句首应有锚点');
+          assert(cueAnchor.textContent === '因此我们', '提示词锚点应为 4 字「因此我们」，实际「' + cueAnchor.textContent + '」');
+          assert(normalAnchor.textContent === '慢下', '普通锚点应为 2 字「慢下」，实际「' + normalAnchor.textContent + '」');
+          return 'cue=「' + cueAnchor.textContent + '」 / normal=「' + normalAnchor.textContent + '」';
+        });
+
+        check('08 长段呼吸分组：≥2 组且每组 ≤84 字', function () {
+          FX.render(FX.paragraphs());
+          var long = id('swp-long');
+          assert(long.textContent.replace(/\s+/g, '').length >= 140, '夹具长段应 ≥140 字');
+          Soften.apply(document, { targets: [long] });
+          var groups = long.querySelectorAll('.sw-breath');
+          assert(groups.length >= 2, '应切成至少 2 组，实际 ' + groups.length);
+          var maxLength = 0;
+          for (var i = 0; i < groups.length; i++) {
+            var length = groups[i].textContent.length;
+            if (length > maxLength) maxLength = length;
+            assert(length <= 84, '第 ' + (i + 1) + ' 组超过 84 字（' + length + ' 字）');
+          }
+          assert(long.getAttribute('data-sw') === 'breath', '长段应标记 data-sw="breath"');
+          assert(getComputedStyle(groups[0]).display === 'inline-block', '呼吸组应为 inline-block');
+          return groups.length + ' 组，最长 ' + maxLength + ' 字';
+        });
+
+        check('09 短段不分组：仍保留软化与句首锚点', function () {
+          FX.render(FX.paragraphs());
+          var short = id('swp-short');
+          Soften.apply(document, { targets: [short] });
+          assert(short.classList.contains('sw-soften'), '短段应加上 sw-soften');
+          assert(short.querySelectorAll('.sw-breath').length === 0, '短段不该切呼吸组');
+          assert(short.getAttribute('data-sw') === 'softened', '短段应标记 data-sw="softened"');
+          assert(short.querySelectorAll('.sw-anchor').length >= 1, '短段仍应有句首锚点');
+          return '锚点 ' + short.querySelectorAll('.sw-anchor').length + ' 个';
+        });
+
+        check('10 排版参数生效：字距 +0.045em / 词距 +0.08em / 行高 1.62', function () {
+          FX.render(FX.paragraphs());
+          var block = id('swp-short');
+          Soften.apply(document, { targets: [block] });
+          var style = getComputedStyle(block);
+          var letterSpacing = parseFloat(style.letterSpacing);
+          var wordSpacing = parseFloat(style.wordSpacing);
+          var lineHeight = parseFloat(style.lineHeight);
+          assert(letterSpacing > 0.5 && letterSpacing < 1.0, '字距应约 0.72px，实际 ' + style.letterSpacing);
+          assert(wordSpacing > 0.8 && wordSpacing < 1.8, '词距应约 1.28px，实际 ' + style.wordSpacing);
+          assert(Math.abs(lineHeight - 25.92) < 1.6, '行高应约 25.92px，实际 ' + style.lineHeight);
+          return 'ls=' + style.letterSpacing + ' ws=' + style.wordSpacing + ' lh=' + style.lineHeight;
+        });
+
+        check('11 幂等：重复 apply 不新增节点、不改文字', function () {
+          FX.render(FX.paragraphs());
+          var blocks = [id('swp-long'), id('swp-short'), id('swp-cue'), id('swp-normal')];
+          var before = textsOf(blocks);
+          var first = Soften.apply(document, { targets: blocks });
+          assert(first.blocks === 4, '首次应处理 4 块，实际 ' + first.blocks);
+          var snapshot = {
+            anchors: document.querySelectorAll('.sw-anchor').length,
+            breaths: document.querySelectorAll('.sw-breath').length,
+            softens: document.querySelectorAll('.sw-soften').length
+          };
+          var second = Soften.apply(document, { targets: blocks });
+          assert(second.blocks === 0, '第二次 apply 不应再处理块，实际 ' + second.blocks);
+          assert(second.skipped >= 4, '第二次应把它们全部计入 skipped');
+          assert(document.querySelectorAll('.sw-anchor').length === snapshot.anchors, '锚点数量不应变化');
+          assert(document.querySelectorAll('.sw-breath').length === snapshot.breaths, '呼吸组数量不应变化');
+          assert(document.querySelectorAll('.sw-soften').length === snapshot.softens, '软化块数量不应变化');
+          var after = textsOf(blocks);
+          assert(after.join('|') === before.join('|'), '重复 apply 后文字不应变化');
+          return '首次 ' + first.blocks + ' 块 / 锚点 ' + first.anchors + ' / 呼吸组 ' + first.breathGroups + '；第二次 0 块';
+        });
+
+        check('12 文字内容前后一致（课堂夹具全部 targets）', function () {
+          FX.render(FX.classroom());
+          var result = Detect.detect(document, FX.loc('classroom'), {});
+          var before = textsOf(result.targets);
+          var stats = Soften.apply(document, { targets: result.targets });
+          assert(stats.blocks > 0, '应有块被处理');
+          result.targets.forEach(function (el, index) {
+            assert(el.textContent === before[index], '第 ' + (index + 1) + ' 块文字发生变化');
+          });
+          return '处理 ' + stats.blocks + ' 块 / 锚点 ' + stats.anchors + ' / 呼吸组 ' + stats.breathGroups;
+        });
+
+        check('13 revert：移除全部痕迹并还原文字', function () {
+          FX.render(FX.paragraphs());
+          var blocks = [id('swp-long'), id('swp-short'), id('swp-cue'), id('swp-normal')];
+          var before = textsOf(blocks);
+          Soften.apply(document, { targets: blocks });
+          var reverted = Soften.revert(document);
+          assert(document.querySelectorAll('.sw-soften, .sw-anchor, .sw-breath').length === 0, 'revert 后不应有残留节点');
+          assert(document.querySelectorAll('[data-sw], [data-sw-anchor]').length === 0, 'revert 后不应有残留标记');
+          var after = textsOf(blocks);
+          assert(after.join('|') === before.join('|'), 'revert 后文字应还原');
+          assert(!document.documentElement.classList.contains('sw-active'), 'revert 后不应保留 sw-active');
+          return '还原 ' + reverted.blocks + ' 块';
+        });
+
+        check('14 表单/可编辑区/链接/代码块/隐藏元素不被修改', function () {
+          FX.render(FX.forms());
+          var editable = id('sw-editable');
+          var pre = id('sw-pre');
+          var linkHolder = id('sw-link-holder');
+          var plain = id('sw-plain');
+          var hidden = id('sw-hidden');
+          var aria = id('sw-aria');
+          var input = id('sw-input');
+          var inputValue = input.value;
+          var editableText = editable.textContent;
+          var stats = Soften.apply(document, { targets: [editable, pre, linkHolder, plain, hidden, aria, input] });
+          assert(plain.classList.contains('sw-soften'), '普通段落应被软化');
+          assert(!editable.classList.contains('sw-soften'), '可编辑区不应被加类');
+          assert(editable.querySelectorAll('.sw-anchor, .sw-breath').length === 0, '可编辑区内部不应被改动');
+          assert(!pre.classList.contains('sw-soften'), '代码块不应被改');
+          assert(!linkHolder.classList.contains('sw-soften'), '含链接的段落不应被改');
+          assert(!hidden.classList.contains('sw-soften'), '隐藏段落不应被改');
+          assert(!aria.classList.contains('sw-soften'), 'aria-hidden 段落不应被改');
+          assert(input.value === inputValue, '输入框内容不应变化');
+          assert(editable.textContent === editableText, '可编辑区文字不应变化');
+          assert(id('sw-link').getAttribute('href') === '#', '链接不应被改');
+          return '受保护元素跳过 ' + stats.skipped + ' 个';
+        });
+
+        check('15 单次最多处理 300 块', function () {
+          FX.render(FX.bulk(320));
+          var all = Array.prototype.slice.call(document.querySelectorAll('#sw-bulk p'));
+          assert(all.length === 320, '夹具应有 320 段');
+          var stats = Soften.apply(document, { targets: all });
+          assert(stats.blocks === 300, '应只处理 300 块，实际 ' + stats.blocks);
+          assert(document.querySelectorAll('.sw-soften').length === 300, '页面应只有 300 个软化块');
+          return '320 个候选 → 处理 ' + stats.blocks + ' 块';
+        });
+
+        check('16 空 targets：返回全零且不修改页面内容', function () {
+          FX.render(FX.paragraphs());
+          var before = document.body.innerHTML;
+          var stats = Soften.apply(document, { targets: [] });
+          assert(stats.blocks === 0 && stats.anchors === 0 && stats.breathGroups === 0, '空 targets 应返回全零');
+          assert(document.body.innerHTML === before, '空 targets 不应修改页面内容');
+          return '全零';
+        });
+
+        /* ======================================================== 无声朗读 */
+        check('17 无声朗读：startForText 出现光晕与 2px 细光标', function () {
+          FX.render(FX.readFixture());
+          var target = id('sw-read-target');
+          var started = Read.startForText(target.textContent, target, {});
+          assert(started === true, 'startForText 应返回 true');
+          assert(Read.isActive() === true, 'isActive 应为 true');
+          var halo = id('sw-halo');
+          var caret = id('sw-caret');
+          assert(halo, '应有 #sw-halo 光晕');
+          assert(caret, '应有 #sw-caret 细光标');
+          assert(halo.getAttribute('aria-hidden') === 'true', '光晕应 aria-hidden');
+          assert(getComputedStyle(halo).pointerEvents === 'none', '光晕不应拦截点击');
+          assert(getComputedStyle(caret).width === '2px', '细光标宽度应为 2px，实际 ' + getComputedStyle(caret).width);
+          return 'halo / caret 已创建';
+        });
+
+        check('18 无声朗读：stop 清理干净', function () {
+          FX.render(FX.readFixture());
+          var target = id('sw-read-target');
+          Read.startForText(target.textContent, target, {});
+          Read.stop();
+          assert(Read.isActive() === false, 'stop 后 isActive 应为 false');
+          assert(!id('sw-halo'), 'stop 后不应残留光晕');
+          assert(!id('sw-caret'), 'stop 后不应残留光标');
+          return '已清理';
+        });
+
+        check('19 过短文本 / 过短选区不触发', function () {
+          FX.render(FX.readFixture());
+          assert(Read.startForText('短', null, {}) === false, '1 个字不应触发');
+          assert(Read.startForText('', null, {}) === false, '空文本不应触发');
+          var tiny = id('sw-short-target');
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          var range = document.createRange();
+          range.selectNodeContents(tiny);
+          selection.addRange(range);
+          var started = Read.startFromSelection({});
+          selection.removeAllRanges();
+          assert(started === false, '1 个字的选区不应触发');
+          assert(!id('sw-halo'), '过短选区不应创建光晕');
+          return '1 字文本与 1 字选区都被拒绝';
+        });
+
+        check('20 正常选区触发，且不改动用户选区', function () {
+          FX.render(FX.readFixture());
+          var target = id('sw-read-target');
+          var textNode = target.firstChild;
+          assert(textNode && textNode.nodeType === 3, '夹具段落应是纯文本节点');
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          var range = document.createRange();
+          range.setStart(textNode, 0);
+          range.setEnd(textNode, 24);
+          selection.addRange(range);
+          var before = selection.toString();
+          var started = Read.startFromSelection({});
+          var after = selection.toString();
+          assert(started === true, '24 字选区应触发');
+          assert(id('sw-halo'), '应出现光晕');
+          assert(id('sw-caret'), '应出现细光标');
+          assert(after === before, '选区不应被修改');
+          Read.stop();
+          selection.removeAllRanges();
+          return '触发并保持选区不变';
+        });
+
+        check('21 capture 模式：无过渡、立即呈现最终态', function () {
+          FX.render(FX.readFixture());
+          var target = id('sw-read-target');
+          var started = Read.startForText(target.textContent, target, { capture: true });
+          assert(started === true, 'capture 模式应启动');
+          var halo = id('sw-halo');
+          assert(halo, '应有光晕');
+          assert(halo.style.opacity === '0.65', 'capture 下光晕应立即为 0.65，实际 ' + halo.style.opacity);
+          assert(document.documentElement.classList.contains('sw-capture'), '应加 sw-capture 类禁用过渡');
+          Read.stop();
+          return 'opacity=' + halo.style.opacity;
+        });
+
+        /* ======================================================== 规格常量 */
+        check('22 默认值与 SPEC 一致', function () {
+          var defaults = Soften.DEFAULTS;
+          assert(defaults.letterSpacingEm === 0.045, '字距默认值应为 0.045em');
+          assert(defaults.wordSpacingEm === 0.08, '词距默认值应为 0.08em');
+          assert(defaults.lineHeight === 1.62, '行高默认值应为 1.62');
+          assert(defaults.anchorChars === 2 && defaults.cueAnchorChars === 4, '锚点默认值应为 2 / 4 字');
+          assert(defaults.breathing.minChars === 140, '呼吸段落阈值应为 140 字');
+          assert(defaults.breathing.maxGroupChars === 84, '呼吸组上限应为 84 字');
+          assert(defaults.breathing.blockGapEm === 0.16, '呼吸组间距应为 0.16em');
+          assert(Detect.MAX_TARGETS === 300, '单次目标上限应为 300');
+          assert(Read.CHARS_PER_MINUTE === 260, '降级阅读速度应为 260 字/分钟');
+          return '0.045 / 0.08 / 1.62 / 2-4 / 140 / 84 / 0.16 / 300 / 260';
+        });
+
+        check('23 PDF 阅读带：仅 pdf 场景出现，stop 后移除', function () {
+          FX.render(FX.readFixture());
+          var target = id('sw-read-target');
+          var text = target.textContent;
+          assert(Read.startForText(text, target, {}) === true, '普通场景应能启动');
+          assert(!id('sw-ruler'), '非 PDF 场景不应出现阅读带');
+          Read.stop();
+          assert(Read.startForText(text, target, { kind: 'pdf' }) === true, 'PDF 场景应能启动');
+          var ruler = id('sw-ruler');
+          assert(ruler, 'PDF 场景应出现 #sw-ruler 阅读带');
+          assert(getComputedStyle(ruler).pointerEvents === 'none', '阅读带不应拦截点击');
+          Read.stop();
+          assert(!id('sw-ruler'), 'stop 后阅读带应被移除');
+          return 'pdf 场景出现并清理';
+        });
+
+        check('24 零界面：软化后页面不出现任何插件 UI', function () {
+          FX.render(FX.classroom());
+          var result = Detect.detect(document, FX.loc('classroom'), {});
+          Soften.apply(document, { targets: result.targets });
+          assert(!$('#sw-halo, #sw-caret, #sw-toolbar, [data-sw-ui]'), '不应出现工具条或浮动界面');
+          assert(document.querySelectorAll('button, [role="toolbar"], [role="dialog"]').length === 0, '页面不应出现按钮/工具条/弹窗');
+          return '无插件界面';
+        });
+      }
+
+      function renderResults() {
+        var pass = 0;
+        var fail = 0;
+        items.forEach(function (item) {
+          if (item.pass) pass++;
+          else fail++;
+        });
+        var total = items.length;
+        window.__SW_TESTS__ = { pass: pass, fail: fail, total: total, items: items.slice() };
+        document.title = fail === 0 ? 'PASS ' + pass + '/' + total : 'FAIL ' + pass + '/' + total;
+        var body = document.body;
+        while (body.firstChild) body.removeChild(body.firstChild);
+
+        var heading = document.createElement('h1');
+        heading.style.cssText = 'font-family:"Songti SC",serif;font-size:22px;margin:0 0 16px;font-weight:600;';
+        heading.textContent = fail === 0
+          ? '同频 SameWave · 测试全部通过（' + pass + '/' + total + '）'
+          : '同频 SameWave · 有 ' + fail + ' 项失败（' + pass + '/' + total + '）';
+        body.appendChild(heading);
+
+        var pre = document.createElement('pre');
+        pre.id = 'results';
+        var lines = [];
+        items.forEach(function (item, index) {
+          var number = String(index + 1);
+          if (number.length < 2) number = '0' + number;
+          lines.push((item.pass ? 'PASS' : 'FAIL') + '  ' + number + '. ' + item.name + (item.detail ? '  —  ' + item.detail : ''));
+        });
+        lines.push('');
+        lines.push(fail === 0 ? 'ALL PASS · ' + pass + '/' + total : 'FAILED · ' + fail + ' 项失败 · ' + pass + '/' + total);
+        pre.textContent = lines.join('\n');
+        body.appendChild(pre);
+      }
+
+      function main() {
+        try {
+          runAll();
+        } catch (error) {
+          items.push({
+            name: '测试运行器异常（模块可能未加载）',
+            pass: false,
+            detail: (error && error.message) || String(error)
+          });
+        }
+        renderResults();
+      }
+
+      document.addEventListener('DOMContentLoaded', main);
+    })();
+  </script>
+</head>
+<body>
+  <pre id="results">running…</pre>
+</body>
+</html>

@@ -1,0 +1,82 @@
+# 同频 SameWave · 扩展自测报告（自动生成，请勿手改）
+# 命令: bash tools/run_tests.sh
+# 结论: PASS
+# 实机加载: SKIPPED（headless Chrome 不加载扩展，未验证）
+
+同频 SameWave · 扩展自测
+时间: 2026-11-23 11:21:28
+项目: .
+Chrome: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+[0/7] 检查本地依赖
+  OK  node
+  OK  python3 (/usr/bin/python3)
+  OK  curl (/usr/bin/curl)
+  OK  unzip (/usr/bin/unzip)
+  OK  Chrome (Google Chrome 157.0.8103.80 )
+
+[1/7] node --check 全部 JS
+  OK  extension/src/background.js
+  OK  extension/src/content/detect.js
+  OK  extension/src/content/main.js
+  OK  extension/src/content/silent-read.js
+  OK  extension/src/content/soften.js
+  OK  extension/src/options/options.js
+  OK  extension/src/settings.js
+  OK  extension/test/fixtures.js
+  → 全部 JS 语法通过
+
+[2/7] manifest.json 结构（SPEC §3.1）
+  → 无 action / permissions 仅 storage / 无 host_permissions / all_urls 内容脚本 / Alt+Shift+9
+
+[3/7] 三档图标
+  OK  extension/icons/icon16.png 16x16 (749 bytes)
+  OK  extension/icons/icon48.png 48x48 (3582 bytes)
+  OK  extension/icons/icon128.png 128x128 (13948 bytes)
+
+[4/7] 隐私静态扫描（产品代码）
+  OK  无 fetch / XMLHttpRequest / sendBeacon / WebSocket / http(s) 外链
+  OK  console 无输出
+  OK  无外链 script/link/img
+  OK  纯 DOM 模块（detect / soften / silent-read）无 chrome.* 依赖
+
+
+[5/7] headless Chrome 运行 harness
+  本地 server 已就绪（pid 99550，127.0.0.1:8791）
+  OK  ALL PASS · 24/24
+  页面标题: PASS 24/24
+      PASS  01. 01 课堂场景：识别为 classroom 且 active  —  confidence=0.57；3 条理由
+      PASS  02. 02 课堂 targets：只保留最深文字块且 ≤300  —  targets=7
+      PASS  03. 03 平台白名单：信号和封顶 confidence=1  —  confidence=1
+      PASS  04. 04 长文文档：识别为 document 且有 targets  —  confidence=0.43；targets=10
+      PASS  05. 05 PDF：识别为 pdf 且不做排版改写  —  confidence=0.29；targets=0
+      PASS  06. 06 负向场景：登录/考试/密码框/文字太少/已关闭站点 均不激活  —  5 个负向场景全部未激活
+      PASS  07. 07 句首锚点：默认 2 字，提示词句首扩到 4 字  —  cue=「因此我们」 / normal=「慢下」
+      PASS  08. 08 长段呼吸分组：≥2 组且每组 ≤84 字  —  3 组，最长 71 字
+      PASS  09. 09 短段不分组：仍保留软化与句首锚点  —  锚点 1 个
+      PASS  10. 10 排版参数生效：字距 +0.045em / 词距 +0.08em / 行高 1.62  —  ls=0.72px ws=1.28px lh=25.92px
+      PASS  11. 11 幂等：重复 apply 不新增节点、不改文字  —  首次 4 块 / 锚点 8 / 呼吸组 3；第二次 0 块
+      PASS  12. 12 文字内容前后一致（课堂夹具全部 targets）  —  处理 7 块 / 锚点 12 / 呼吸组 0
+      PASS  13. 13 revert：移除全部痕迹并还原文字  —  还原 4 块
+      PASS  14. 14 表单/可编辑区/链接/代码块/隐藏元素不被修改  —  受保护元素跳过 6 个
+      PASS  15. 15 单次最多处理 300 块  —  320 个候选 → 处理 300 块
+      PASS  16. 16 空 targets：返回全零且不修改页面内容  —  全零
+      PASS  17. 17 无声朗读：startForText 出现光晕与 2px 细光标  —  halo / caret 已创建
+      PASS  18. 18 无声朗读：stop 清理干净  —  已清理
+      PASS  19. 19 过短文本 / 过短选区不触发  —  1 字文本与 1 字选区都被拒绝
+      PASS  20. 20 正常选区触发，且不改动用户选区  —  触发并保持选区不变
+      PASS  21. 21 capture 模式：无过渡、立即呈现最终态  —  opacity=0.65
+      PASS  22. 22 默认值与 SPEC 一致  —  0.045 / 0.08 / 1.62 / 2-4 / 140 / 84 / 0.16 / 300 / 260
+      PASS  23. 23 PDF 阅读带：仅 pdf 场景出现，stop 后移除  —  pdf 场景出现并清理
+      PASS  24. 24 零界面：软化后页面不出现任何插件 UI  —  无插件界面
+
+[6/7] options 页降级渲染（file://，无 chrome.storage）
+  OK  标题渲染正常
+  OK  设置状态渲染正常（无 chrome.storage 时自动降级）
+
+[7/7] 实机加载尝试（--load-extension，可选）
+  - 未验证：当前 Chrome（Google Chrome 157.0.8103.80 ）在 headless 下不加载扩展，
+    --load-extension 没有注入 content script；这不代表扩展有问题，需要在正常窗口手动加载验证。
+    （本项按 SPEC §3.9 记为不阻塞的可选项，不谎报成功）
+
+结论: PASS · 全部检查通过

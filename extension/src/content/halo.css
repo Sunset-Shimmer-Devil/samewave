@@ -1,0 +1,70 @@
+/* 同频 SameWave · 无声朗读的视觉层
+ *
+ * 三者都是 pointer-events: none，不参与页面布局，不挡点击、不改选区：
+ *   #sw-halo   右缘暖色光晕（宽度约 88px、满屏高，opacity 由设置控制，默认 0.65）
+ *   #sw-caret  2px 细光标，跟着阅读时间轴移动到当前字的位置
+ *   #sw-ruler  PDF 阅读带（仅 PDF 场景），跟随指针 Y，2s 无操作淡出
+ */
+
+#sw-halo {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 88px;
+  height: 100vh;
+  pointer-events: none;
+  background: radial-gradient(
+    120px 100vh at 100% 50%,
+    rgba(255, 209, 148, 0.62) 0%,
+    rgba(255, 209, 148, 0.28) 38%,
+    rgba(255, 209, 148, 0) 72%
+  );
+  opacity: 0;
+  transition: opacity 420ms ease;
+  z-index: 2147483000;
+}
+
+#sw-caret {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 1.4em;
+  border-radius: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #c48a28 0%, #0f6b5f 100%);
+  opacity: 0;
+  transition: left 90ms linear, top 90ms linear, height 90ms linear, opacity 240ms ease;
+  z-index: 2147483001;
+}
+
+#sw-ruler {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2.2em;
+  pointer-events: none;
+  background: rgba(255, 209, 148, 0.14);
+  border-top: 1px solid rgba(196, 138, 40, 0.18);
+  border-bottom: 1px solid rgba(196, 138, 40, 0.18);
+  opacity: 0;
+  transition: opacity 320ms ease;
+  z-index: 2147482999;
+}
+
+/* 截图 / ?capture=1 / 系统降低动效偏好：一律无过渡，直接呈现最终态 */
+html.sw-capture #sw-halo,
+html.sw-capture #sw-caret,
+html.sw-capture #sw-ruler {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sw-halo,
+  #sw-caret,
+  #sw-ruler {
+    transition: none !important;
+    animation: none !important;
+  }
+}

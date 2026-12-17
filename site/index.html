@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>同频 SameWave · 让帮助，隐形。</title>
+    <meta
+      name="description"
+      content="同频 SameWave —— 读写困难学生的隐形课堂搭档。零界面、零主动操作、零社交暴露、零网络，把课堂上密集的文字变软。2026 Qoder 高校创造力大赛 Hack4Good 参赛作品。"
+    />
+    <meta name="theme-color" content="#FAF8F3" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23FAF8F3%27/%3E%3Cpath d=%27M5 20c3-5 5.4-5 8 0s5 5 8 0 4.4-3 6.5 0%27 stroke=%27%230F6B5F%27 stroke-width=%272.2%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3Ccircle cx=%2724.5%27 cy=%2711.5%27 r=%272.2%27 fill=%27%23C48A28%27/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="同频 SameWave 首页">
+          <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M3 15.5c2.4-4 4.2-4 6.3 0s3.9 4 6.3 0 3.5-2.4 5.4 0"
+              stroke="#0F6B5F"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <circle cx="18.6" cy="8.2" r="1.7" fill="#C48A28" />
+          </svg>
+          <span class="brand-name">同频</span>
+          <span class="brand-en">SameWave</span>
+        </a>
+        <nav class="nav" aria-label="页面导航">
+          <a href="#insight">洞察</a>
+          <a href="#capabilities">能力</a>
+          <a href="#compare">对比</a>
+          <a href="#how">架构</a>
+          <a href="#privacy">隐私</a>
+          <a href="#steps">使用</a>
+          <a href="#qoder" class="nav-cta">用 Qoder 打造 →</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============================ Hero ============================ -->
+      <section class="hero" id="top">
+        <div class="wrap">
+          <div class="hero-copy-col">
+            <p class="eyebrow"><span class="dot"></span>HACK4GOOD · 2026 QODER 高校创造力大赛</p>
+            <h1>让帮助，<span class="accent">隐形。</span></h1>
+            <p class="hero-sub">同频 SameWave —— 读写困难学生的隐形课堂搭档</p>
+            <p class="hero-copy">
+              没有一个图标，没有一个弹窗，没有一次<span style="white-space: nowrap">「我需要帮助」</span>的宣告。
+            </p>
+            <p class="hero-copy">
+              老师无感，同学无感，只有阅读的人知道：<strong style="white-space: nowrap">文字刚刚变轻了一点。</strong>
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#compare">看 20 秒对比<span class="arr">→</span></a>
+              <a class="btn btn-ghost" href="#privacy">隐私承诺</a>
+            </div>
+            <p class="hero-note">零界面 · 零主动操作 · 零社交暴露 · 零网络</p>
+          </div>
+
+          <div class="hero-visual">
+            <figure class="browser" style="margin: 0">
+              <div class="browser-bar">
+                <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser-url">
+                  <svg class="lock" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <rect x="2" y="5.2" width="8" height="5.4" rx="1.2" stroke="#5C6670" stroke-width="1" />
+                    <path d="M4 5.2V4a2 2 0 0 1 4 0v1.2" stroke="#5C6670" stroke-width="1" />
+                  </svg>
+                  yunketang.example/live/lecture-12
+                </span>
+              </div>
+              <div class="browser-frame">
+                <iframe
+                  id="heroDemo"
+                  src="demo.html?embed=1&amp;state=after"
+                  title="同频 SameWave 演示：一个正在进行的云课堂页面"
+                ></iframe>
+                <span class="frame-fade" aria-hidden="true"></span>
+              </div>
+            </figure>
+            <div class="hero-demo-bar">
+              <p class="cap">
+                <b>实时嵌入 · 与浏览器扩展同一套排版引擎</b>
+                演示页是一个虚构的云课堂，不是真实产品界面
+              </p>
+              <div class="seg" role="group" aria-label="切换演示页安装前 / 安装后状态" data-hero-seg>
+                <button type="button" data-hero-state="before">安装前</button>
+                <button type="button" data-hero-state="after" class="is-on">安装后</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 01 洞察 ============================ -->
+      <section class="section" id="insight">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span class="dot"></span>01 / 洞察</p>
+          </div>
+          <h2 class="quote reveal">
+            被看见的帮助，<br />
+            有时候比<em>困难本身</em>更重。
+          </h2>
+          <div class="zero-grid">
+            <article class="zero-card reveal" style="--rd: 0ms">
+              <p class="idx">ZERO · 01</p>
+              <h3>零界面</h3>
+              <p>
+                页面上不会出现任何插件按钮、悬浮条或弹窗。没有「开启帮助」这个动作，
+                也就没有人能看见你开启过它。
+              </p>
+            </article>
+            <article class="zero-card reveal" style="--rd: 90ms">
+              <p class="idx">ZERO · 02</p>
+              <h3>零主动操作</h3>
+              <p>
+                检测到课堂或文档阅读场景之后，它静默生效。你不需要学着用一个新工具，
+                你只需要像平时一样继续读。
+              </p>
+            </article>
+            <article class="zero-card reveal" style="--rd: 180ms">
+              <p class="idx">ZERO · 03</p>
+              <h3>零社交暴露</h3>
+              <p>
+                帮助的痕迹只有使用者自己能读懂：屏幕右缘一层极淡的光晕，一行很细的
+                光标。同桌看不出异常，老师也看不出。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 02 三个能力 ============================ -->
+      <section class="section" id="capabilities">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span class="dot"></span>02 / 能力</p>
+          </div>
+          <h2 class="h2 reveal">
+            它只做三件事，而且都很轻。
+          </h2>
+          <p class="section-lead reveal">
+            不换字体，不改颜色，不重写句子。只在排版上做几处克制的让步，
+            让文字更容易被眼睛接住。
+          </p>
+
+          <div class="caps">
+            <article class="cap-row reveal">
+              <p class="idx">CAP · 01</p>
+              <div>
+                <h3>微调而不是改变<span class="en">Micro Typography</span></h3>
+                <p>
+                  字距 +0.045em（约 0.7px）、词距 +0.08em、行高 1.62。原文一字不改，
+                  段落不增不减；改变的只是字与字之间那一点点余地。
+                </p>
+              </div>
+              <div class="cap-visual" aria-label="字距与行高示意">
+                <p class="vlabel">排版示意 · 非引擎输出</p>
+                <div class="specimen">
+                  <span class="lbl">原始排版</span>
+                  <span class="tight">文字刚刚变轻了一点。</span>
+                  <span class="lbl">软化后 · 字距与词距</span>
+                  <span class="loose">文字刚刚变轻了一点。</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap-row reveal">
+              <p class="idx">CAP · 02</p>
+              <div>
+                <h3>呼吸段落<span class="en">Breathing Blocks</span></h3>
+                <p>
+                  超过 140 字的长段，按句读切成不超过 84 字的小组；组与组之间留出
+                  0.16em 的停顿。句子顺序和标点都不动，只是让一段话有地方换气。
+                </p>
+              </div>
+              <div class="cap-visual" aria-label="呼吸分组示意">
+                <p class="vlabel">长段落分组 · 示意</p>
+                <div class="breath-demo">
+                  <span>因此，读长段落时，眼睛需要</span>
+                  <span>自己找到可以停顿的地方。</span>
+                  <span>呼吸分组只是把这件事，</span>
+                  <span>提前做完了。</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="cap-row reveal">
+              <p class="idx">CAP · 03</p>
+              <div>
+                <h3>无声朗读<span class="en">Silent Reading</span></h3>
+                <p>
+                  选中任意一句就触发：右缘出现一层极淡的暖色光晕，一根细光标以
+                  约 260 字/分的速度跟着字走。没有声音（音量 0），没有工具栏，
+                  按 Esc 就停。
+                </p>
+              </div>
+              <div class="cap-visual" aria-label="右缘光晕与细光标示意">
+                <p class="vlabel">右缘光晕 · 示意</p>
+                <div class="halo-demo">
+                  <span class="halo"></span>
+                  <span class="caret"></span>
+                  <span class="line"></span>
+                  <span class="line"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="cap-foot reveal">
+            <p>在下面的假课堂里选中任意一句试试——光晕会出现，但不会有人察觉。</p>
+            <a href="demo.html" target="_blank" rel="noopener">打开完整演示 →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 03 20 秒对比 ============================ -->
+      <section class="section" id="compare">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span class="dot"></span>03 / 对比</p>
+          </div>
+          <h2 class="h2 reveal">
+            20 秒，看清差别。
+          </h2>
+          <p class="section-lead reveal">
+            下面是你刚看到的那个假课堂。切换「安装前 / 安装后」，或者直接看它自动播放一遍：
+            安装前 5 秒 → 安装后 9 秒 → 原理标注 6 秒。前后差异由
+            <code class="mono">site/engine/</code> 里同一套引擎真实产生，不是预先做好的图片。
+          </p>
+
+          <div class="compare-card reveal">
+            <div class="compare-bar">
+              <div class="left">
+                <span class="tag">实时演示 · 非截图</span>
+                <span class="steps" data-compare-steps aria-hidden="true">
+                  <i></i><span>安装前</span><i></i><span>安装后</span><i></i><span>原理标注</span>
+                </span>
+              </div>
+              <span class="tag mono" data-compare-status>就绪</span>
+            </div>
+            <div class="compare-frame">
+              <iframe
+                id="compareDemo"
+                src="demo.html?embed=1&amp;state=after"
+                title="同频 SameWave 20 秒前后对比演示"
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="compare-foot">
+              <p>
+                演示控件只出现在演示页本身，并明确标注「演示控件 · 非插件界面」。<br />
+                真实的扩展没有界面：没有按钮，没有开关。
+              </p>
+              <div class="compare-controls">
+                <div class="seg" role="group" aria-label="对比演示状态" data-compare-seg>
+                  <button type="button" data-compare-state="before">安装前</button>
+                  <button type="button" data-compare-state="after" class="is-on">安装后</button>
+                </div>
+                <button type="button" class="mini-btn" data-compare-read>无声朗读演示</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 04 它怎么工作 ============================ -->
+      <section class="section" id="how">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span class="dot"></span>04 / 怎么工作</p>
+          </div>
+          <h2 class="h2 reveal">
+            全部发生在你的浏览器里。
+          </h2>
+          <p class="section-lead reveal">
+            0 个云端 API、0 条阅读记录、0 个外部资源请求。教学页面的文字只在本页内存里被重新排布，
+            不离开这台电脑，也不被保存。
+          </p>
+
+          <figure class="arch-card reveal" style="margin: 34px 0 0">
+            <img
+              src="assets/architecture.svg"
+              alt="架构图：教学页面 DOM 经本地场景检测器、排版软化、无声朗读，最终呈现为右缘光晕与细光标；全部在浏览器扩展内本地完成，0 网络请求、0 阅读日志。"
+            />
+            <p class="arch-scroll">← 横向滑动查看完整架构图 →</p>
+            <figcaption class="arch-foot">
+              <div class="arch-stat">
+                <b>0</b>
+                <span>云端 API</span>
+                <p>不向任何服务器发送页面内容或阅读行为。</p>
+              </div>
+              <div class="arch-stat">
+                <b>0</b>
+                <span>阅读日志</span>
+                <p>不落盘文字、URL 与时长；只存你的三项偏好设置。</p>
+              </div>
+              <div class="arch-stat">
+                <b>0</b>
+                <span>外部资源请求</span>
+                <p>无外链字体、无外部图片、无统计脚本，断网可用。</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================ 05 隐私承诺 ============================ -->
+      <section class="section" id="privacy">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span class="dot"></span>05 / 隐私</p>
+          </div>
+          <h2 class="h2 reveal">
+            四个承诺，都可以验证。
+          </h2>
+          <p class="section-lead reveal">
+            对读写困难的学生来说，「被记录」本身就是风险。所以我们把能省的都省掉：
+            没有账号、没有云端、没有分析、没有埋点。
+          </p>
+
+          <div class="privacy-grid">
+            <article class="privacy-card reveal">
+              <svg class="picon" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                <path
+                  d="M9 22a5 5 0 0 1 .6-9.96A7 7 0 0 1 23 12.6 4.7 4.7 0 0 1 24.5 22H9Z"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+                <path d="M6 6l22 22" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+              <h3>无网络</h3>
+              <p>不请求任何服务器，也不使用云端语音与云端模型。断网状态下功能完整。</p>
+              <p class="ptag">NO NETWORK</p>
+            </article>
+            <article class="privacy-card reveal" style="--rd: 80ms">
+              <svg class="picon" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                <rect x="8" y="6" width="18" height="22" rx="2" stroke="currentColor" stroke-width="1.4" />
+                <path d="M12 12h10M12 17h10M12 22h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M6 6l22 22" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+              <h3>无日志</h3>
+              <p>不保存页面文字、URL 或阅读时长。浏览器本地只存三项排版偏好。</p>
+              <p class="ptag">NO LOGS</p>
+            </article>
+            <article class="privacy-card reveal" style="--rd: 160ms">
+              <svg class="picon" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                <path d="M6 13v8h5l6 5V8l-6 5H6Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M22 13.5l6 7M28 13.5l-6 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+              <h3>本地语音</h3>
+              <p>只用系统自带的本地语音引擎，且默认音量 0——只看时间轴，不出声。</p>
+              <p class="ptag">LOCAL VOICE · VOL 0</p>
+            </article>
+            <article class="privacy-card reveal" style="--rd: 240ms">
+              <svg class="picon" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+                <path
+                  d="M12 11H9.5A1.5 1.5 0 0 0 8 12.5v12A1.5 1.5 0 0 0 9.5 26h12a1.5 1.5 0 0 0 1.5-1.5V22"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M19 8h7v7"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path d="M26 8 16.6 17.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+              <h3>随时可卸载</h3>
+              <p>没有账号、没有注册、没有云同步。删掉扩展文件夹，一切痕迹随之消失。</p>
+              <p class="ptag">UNINSTALL ANYTIME</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 06 五步用起来 ============================ -->
+      <section class="section" id="steps">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span class="dot"></span>06 / 用起来</p>
+          </div>
+          <h2 class="h2 reveal">
+            五步用起来。
+          </h2>
+          <p class="section-lead reveal">
+            当前是开发者模式安装（Chrome / Edge 通用），不需要应用商店账号。
+            安装完成后，页面上不会多出任何图标——这是设计，不是故障。
+          </p>
+
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="n">STEP 01</span>
+              <div>
+                <h3>下载并解压</h3>
+                <p>
+                  下载扩展包 <code class="mono">samewave-extension.zip</code>，解压到任意本地文件夹。
+                  解压后的顶层文件夹是 <code class="mono">samewave-extension</code>，后面会用到它。
+                </p>
+              </div>
+              <p class="hint">
+                <a class="mono" href="download/samewave-extension.zip" download>下载 zip</a><br />
+                <!-- TODO(集成): zip 由扩展构建任务产出，Lead 最终复制到 site/download/ -->
+                约 30–60 KB · 无需商店
+              </p>
+            </li>
+            <li class="step reveal">
+              <span class="n">STEP 02</span>
+              <div>
+                <h3>打开扩展管理页</h3>
+                <p>在地址栏输入扩展管理地址。Chrome 与 Edge 只是地址不同，后面的步骤完全一样。</p>
+              </div>
+              <p class="hint"><code>chrome://extensions</code> · Chrome<br /><code>edge://extensions</code> · Edge</p>
+            </li>
+            <li class="step reveal">
+              <span class="n">STEP 03</span>
+              <div>
+                <h3>加载已解压的扩展程序</h3>
+                <p>
+                  打开右上角的「开发者模式」，点击「加载已解压的扩展程序」，
+                  选中 Step 01 解压出的 <code class="mono">samewave-extension</code> 文件夹。
+                </p>
+              </div>
+              <p class="hint">出现一张没有工具栏图标的卡片<br />即为加载成功</p>
+            </li>
+            <li class="step reveal">
+              <span class="n">STEP 04</span>
+              <div>
+                <h3>打开课堂或文档页</h3>
+                <p>
+                  进入在线课堂、演示文稿或长文档页面。检测到阅读场景后，
+                  文字的排版会在你无感知的情况下变轻一点。
+                </p>
+              </div>
+              <p class="hint">无需点击任何按钮<br />没有弹窗、没有提示音</p>
+            </li>
+            <li class="step reveal">
+              <span class="n">STEP 05</span>
+              <div>
+                <h3>选中任意一句，试试无声朗读</h3>
+                <p>
+                  用鼠标选中一句话（2–600 字）。右缘会出现极淡的光晕与一根细光标，
+                  按语速跟着字走。按 Esc 停止。
+                </p>
+              </div>
+              <p class="hint">音量默认 0 · 只用本地语音<br />可随时在设置页关闭</p>
+            </li>
+          </ol>
+
+          <div class="steps-foot reveal">
+            <p>
+              安装后如果想调整强度：扩展管理页 → 同频 SameWave → 扩展程序选项。
+              三个滑杆 + 一个总开关，没有别的。
+            </p>
+            <p class="mono">Edge / Chrome · MV3 · 无 host_permissions</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 07 用 Qoder 打造 ============================ -->
+      <section class="section qoder" id="qoder">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span class="dot"></span>07 / 复刻留痕</p>
+          </div>
+          <h2 class="h2 reveal">
+            用 Qoder 打造。
+          </h2>
+          <p class="section-lead reveal">
+            本作品按赛事要求，用 Qoder CN 完成一次可复现的完整构建：从需求与验收标准，
+            到扩展工程、自动化测试、演示站，再到 Qoder Sites 部署。
+          </p>
+          <p class="section-lead reveal">
+            下面的时间线与三个截图位，是复刻阶段要填进真实留痕的位置。
+            <strong>在真实操作之前，这里不放任何截图</strong>——不伪造进度，是这个作品的一部分。
+          </p>
+
+          <ol class="timeline reveal">
+            <li class="tl-item">
+              <p class="tl-n">T0</p>
+              <h3>需求与验收标准</h3>
+              <p>把作品拆成可验证的 SPEC：目录、模块 API、验收断言、隐私红线。</p>
+              <span class="status">待复刻</span>
+            </li>
+            <li class="tl-item">
+              <p class="tl-n">T1–T4</p>
+              <h3>扩展工程与测试</h3>
+              <p>检测、软化、呼吸分组、无声朗读、隐藏设置页，≥12 条自动化断言。</p>
+              <span class="status">待复刻</span>
+            </li>
+            <li class="tl-item">
+              <p class="tl-n">T5</p>
+              <h3>演示站与截图</h3>
+              <p>静态演示站、架构图、假课堂对比、8 张规范截图。</p>
+              <span class="status">待复刻</span>
+            </li>
+            <li class="tl-item">
+              <p class="tl-n">T6</p>
+              <h3>Qoder Sites 部署</h3>
+              <p>把 site/ 部署为公网链接，作为评委可交互体验入口。</p>
+              <span class="status">待复刻</span>
+            </li>
+            <li class="tl-item">
+              <p class="tl-n">T7</p>
+              <h3>留痕与作品帖</h3>
+              <p>整理对话/任务记录、git 提交、部署链接，按官方五段写天池作品帖。</p>
+              <span class="status">待复刻</span>
+            </li>
+          </ol>
+
+          <div class="shots">
+            <!-- TODO(Qoder复刻): 替换为真实截图 -->
+            <figure class="shot">
+              <p class="shot-n">SHOT 01 · 待替换</p>
+              <p class="shot-t">Qoder CN 任务与对话</p>
+              <p class="shot-h">复刻阶段真实留痕截图将放在这里，不提前用占位图伪造。</p>
+            </figure>
+            <!-- TODO(Qoder复刻): 替换为真实截图 -->
+            <figure class="shot">
+              <p class="shot-n">SHOT 02 · 待替换</p>
+              <p class="shot-t">测试通过记录</p>
+              <p class="shot-h">终端测试输出或任务完成记录截图，含真实断言数量。</p>
+            </figure>
+            <!-- TODO(Qoder复刻): 替换为真实截图 -->
+            <figure class="shot">
+              <p class="shot-n">SHOT 03 · 待替换</p>
+              <p class="shot-t">Qoder Sites 部署</p>
+              <p class="shot-h">部署成功页面与公网链接截图，部署完成后填入。</p>
+            </figure>
+          </div>
+
+          <div class="qoder-meta">
+            <div class="meta-card">
+              <span class="mk">Sites 链接</span>
+              <span class="mv"><span class="todo">待部署后填入 · TODO</span></span>
+            </div>
+            <div class="meta-card">
+              <span class="mk">Qoder 账号</span>
+              <span class="mv"><span class="todo">待确认后填入 · TODO</span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ 08 边界与下一步 ============================ -->
+      <section class="section" id="boundaries">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow"><span class="dot"></span>08 / 边界</p>
+          </div>
+          <h2 class="h2 reveal">
+            它现在能做什么，不能做什么。
+          </h2>
+          <p class="section-lead reveal">
+            这是一个已经能跑的工程原型，还不是成熟产品。下面这些限制，我们选择写出来。
+          </p>
+
+          <div class="bounds">
+            <div class="bound-col reveal">
+              <h3>已知边界 / LIMITS</h3>
+              <ul>
+                <li>
+                  <span class="b">01</span>
+                  <p><strong>PDF 阅读器只启用无声朗读与阅读带</strong>，不做排版改写——PDF 的文本层由渲染库控制，强行改写会破坏版面。</p>
+                </li>
+                <li>
+                  <span class="b">02</span>
+                  <p><strong>不同平台的 DOM 需要逐个适配</strong>。检测是启发式的，遇到陌生结构可能不激活；这是本地判断的代价，也是隐私的代价。</p>
+                </li>
+                <li>
+                  <span class="b">03</span>
+                  <p><strong>尚未完成目标用户实测</strong>。目前所有结论来自设计假设与公开研究，没有编造任何使用数据。</p>
+                </li>
+              </ul>
+            </div>
+            <div class="bound-col reveal" style="--rd: 100ms">
+              <h3>下一步 / NEXT</h3>
+              <ul>
+                <li>
+                  <span class="b">01</span>
+                  <p><strong>邀请 10 位读写困难同学试用</strong>，记录真实使用感受与放弃点——记录方式与脱敏规则先过一遍再开始。</p>
+                </li>
+                <li>
+                  <span class="b">02</span>
+                  <p><strong>补齐主流课堂平台适配</strong>：腾讯会议、飞书、钉钉、学习通、雨课堂等，逐个补检测信号与目标块选择器。</p>
+                </li>
+                <li>
+                  <span class="b">03</span>
+                  <p><strong>把「小声一点」还给用户</strong>：提供更强的排版档位，但默认永远是最克制的那一档。</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="bound-note reveal">
+            * 本页不包含任何虚构的用户数量、留存率或效果数据。作品帖中的数字，只在真实验证之后才写。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <div class="foot-top">
+          <div class="foot-brand">
+            <a class="brand" href="#top">
+              <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 15.5c2.4-4 4.2-4 6.3 0s3.9 4 6.3 0 3.5-2.4 5.4 0"
+                  stroke="#0F6B5F"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <circle cx="18.6" cy="8.2" r="1.7" fill="#C48A28" />
+              </svg>
+              <span class="brand-name">同频</span><span class="brand-en">SameWave</span>
+            </a>
+            <p>给读写困难学生的隐形课堂搭档。零界面、零主动操作、零社交暴露、零网络。</p>
+          </div>
+          <div class="foot-cols">
+            <div class="foot-col">
+              <h4>页面</h4>
+              <ul>
+                <li><a href="#insight">洞察</a></li>
+                <li><a href="#capabilities">三个能力</a></li>
+                <li><a href="#compare">20 秒对比</a></li>
+                <li><a href="#how">架构</a></li>
+                <li><a href="#privacy">隐私承诺</a></li>
+              </ul>
+            </div>
+            <div class="foot-col">
+              <h4>材料</h4>
+              <ul>
+                <li><a href="demo.html" target="_blank" rel="noopener">完整演示页</a></li>
+                <li><a href="#steps">安装步骤</a></li>
+                <li><a href="#qoder">Qoder 复刻时间线</a></li>
+                <li><a href="#boundaries">已知边界</a></li>
+              </ul>
+            </div>
+            <div class="foot-col">
+              <h4>待填</h4>
+              <ul>
+                <li>作者：<span class="todo">待填</span></li>
+                <li>Qoder 账号：<span class="todo">待填</span></li>
+                <li>Qoder Sites：<span class="todo">待部署</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>2026 QODER 高校创造力大赛 · HACK4GOOD · 《同频 SAMEWAVE》</span>
+          <span>本页零外链 · 可离线打开 · 与扩展同一套引擎</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

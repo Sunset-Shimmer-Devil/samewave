@@ -1,0 +1,46 @@
+/* synced from extension/src/content/soften.css — do not edit */
+/* 同频 SameWave · 排版软化样式
+ *
+ * 只做三种很轻的调整，不覆盖页面字体、颜色、背景，也不引入任何外链资源：
+ *   --sw-ls  字距 +0.045em（约 0.7px @16px）
+ *   --sw-ws  词距 +0.08em
+ *   --sw-lh  行高 1.62
+ *   --sw-breath-gap 呼吸组之间的停顿 0.16em
+ *
+ * 变量由 soften.js 按用户设置写在 <html> 的内联样式上；这里的默认值只是兜底。
+ */
+
+html.sw-active {
+  --sw-ls: 0.045em;
+  --sw-ws: 0.08em;
+  --sw-lh: 1.62;
+  --sw-breath-gap: 0.16em;
+}
+
+.sw-soften {
+  letter-spacing: var(--sw-ls, 0.045em);
+  word-spacing: var(--sw-ws, 0.08em);
+  line-height: var(--sw-lh, 1.62);
+}
+
+/* 句首锚点：只加粗，不改字号、不改颜色 */
+.sw-anchor {
+  font-weight: 600;
+  font-synthesis: none;
+}
+
+/* 呼吸组：每组独占一行，组与组之间留一个 0.16em 的停顿 */
+.sw-breath {
+  display: inline-block;
+  width: 100%;
+  margin-block: var(--sw-breath-gap, 0.16em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-soften,
+  .sw-anchor,
+  .sw-breath {
+    transition: none !important;
+    animation: none !important;
+  }
+}

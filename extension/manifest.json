@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "同频 SameWave",
+  "version": "0.1.0",
+  "description": "没有图标的课堂搭档：在老师无感的前提下，把课堂上密集的文字变软。",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": false,
+      "run_at": "document_idle",
+      "js": [
+        "src/settings.js",
+        "src/content/detect.js",
+        "src/content/soften.js",
+        "src/content/silent-read.js",
+        "src/content/main.js"
+      ],
+      "css": [
+        "src/content/soften.css",
+        "src/content/halo.css"
+      ]
+    }
+  ],
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-site": {
+      "suggested_key": {
+        "default": "Alt+Shift+9"
+      },
+      "description": "同频：临时关闭/恢复本页排版软化"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "minimum_chrome_version": "116"
+}

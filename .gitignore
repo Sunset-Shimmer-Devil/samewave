@@ -1,0 +1,17 @@
+.DS_Store
+*.log
+node_modules/
+.env
+.env.*
+!.env.example
+credentials.json
+*.pem
+*.key
+
+# 比赛提交材料与个人留痕（含真实姓名、学校、账号），不放入公开仓库
+投稿材料/
+qoder/
+release/
+docs/天池作品帖-草稿.md
+docs/天池作品帖-定稿.md
+docs/模拟阶段交付清单与下一步.md
